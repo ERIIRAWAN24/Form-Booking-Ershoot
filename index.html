@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ershoot_sportgraphy - Fotografi Olahraga Premium oleh Eri Irawan. Melayani foto Running, Hyrox, Sepak Bola, dan Padel. Hubungi kami untuk booking sesi.">
+  <title>ershoot_sportgraphy | Premium Sports Photography by Eri Irawan</title>
+  
+  <!-- Tailwind CSS v3/v4 Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#090A0F',
+            'dark-gray': '#12141C',
+            primary: '#10B981', // Emerald
+            accent: '#06B6D4',  // Cyan
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-dark text-gray-100 min-h-screen flex flex-col">
+
+  <!-- Navigation Bar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/5 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex-shrink-0">
+          <a href="#" class="flex flex-col">
+            <span class="font-heading text-xl md:text-2xl font-black tracking-wider text-white uppercase">
+              ershoot<span class="text-primary text-glow font-normal">_sportgraphy</span>
+            </span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-gray-400 -mt-1 font-semibold pulse-dot w-max">
+              by Eri Irawan
+            </span>
+          </a>
+        </div>
+        
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#" class="text-sm font-semibold text-gray-300 hover:text-primary transition duration-300">Beranda</a>
+          <a href="#tentang" class="text-sm font-semibold text-gray-300 hover:text-primary transition duration-300">Tentang</a>
+          <a href="#portfolio" class="text-sm font-semibold text-gray-300 hover:text-primary transition duration-300">Portfolio</a>
+          <a href="#layanan" class="text-sm font-semibold text-gray-300 hover:text-primary transition duration-300">Kategori</a>
+          <a href="#booking" class="px-5 py-2.5 rounded-full bg-primary hover:bg-emerald-600 text-black font-bold text-sm tracking-wide transition duration-300 shadow-lg shadow-emerald-500/20 btn-glow">
+            Booking Sesi
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Toggle Menu">
+            <i data-lucide="menu" id="menu-icon-open" class="h-6 w-6"></i>
+            <i data-lucide="x" id="menu-icon-close" class="h-6 w-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-gray/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+      <div class="px-4 pt-2 pb-6 space-y-4 shadow-2xl">
+        <a href="#" class="block px-3 py-2 rounded-md text-base font-semibold text-gray-300 hover:text-primary hover:bg-white/5 transition">Beranda</a>
+        <a href="#tentang" class="block px-3 py-2 rounded-md text-base font-semibold text-gray-300 hover:text-primary hover:bg-white/5 transition">Tentang Owner</a>
+        <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-semibold text-gray-300 hover:text-primary hover:bg-white/5 transition">Portfolio Galeri</a>
+        <a href="#layanan" class="block px-3 py-2 rounded-md text-base font-semibold text-gray-300 hover:text-primary hover:bg-white/5 transition">Kategori Olahraga</a>
+        <a href="#booking" class="block w-full text-center px-4 py-3 rounded-full bg-primary text-black font-bold text-base transition btn-glow shadow-md shadow-emerald-500/20">
+          Booking Sesi Foto
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <!-- Hero Background with Gradient Layer -->
+    <div class="absolute inset-0 z-0">
+      <img src="images/hero.png" alt="Epic Sports Photography Background" class="w-full h-full object-cover opacity-35 object-center">
+      <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-dark/60 via-transparent to-dark/60"></div>
+    </div>
+
+    <!-- Visual Highlights -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl -z-10 animate-pulse" style="animation-delay: 2s;"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-8">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold uppercase tracking-widest text-primary mb-6">
+        <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+        Professional Sports Photography
+      </span>
+      
+      <h1 class="text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tight text-white mb-6 leading-none"> YOUR STORY <br> <span class="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent text-glow"> IN EVERY SHOT </span> </h1>
+      <div class="overflow-hidden whitespace-nowrap">
+        <div class="inline-block animate-[marquee_15s_linear_infinite]">
+    
+           Ershoot_Sportgraphy -
+           Ershoot_Sportgraphy -
+           Ershoot_Sportgraphy -
+    
+        </div>
+    </div>
+      
+      <br><br>
+      <br>
+
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-primary hover:bg-emerald-600 text-black font-bold tracking-wide transition-all duration-300 btn-glow flex items-center justify-center gap-2">
+          Booking Sesi Sekarang
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold transition-all duration-300 flex items-center justify-center gap-2">
+          Lihat Portfolio
+          <i data-lucide="camera" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+  
+  </section>
+
+  <!-- About / Owner Section -->
+  <section id="tentang" class="py-24 relative overflow-hidden bg-dark-gray/30 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Photo Side -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-full max-w-sm group">
+            <!-- Glow background -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-primary to-accent rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition duration-500 -z-10"></div>
+            <!-- Main Photo Card -->
+            <div class="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-[#0E1017] shadow-2xl">
+              <img
+                  src="images/Untitled-1.png"
+                  alt="Eri Irawan"
+                  class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition duration-500"
+              >
+          </div>
+            <!-- Tiny badge -->
+            <div class="absolute -bottom-4 -right-4 glass-panel border border-white/10 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3">
+              <div class="bg-primary/20 p-2 rounded-lg">
+                <i data-lucide="aperture" class="w-6 h-6 text-primary"></i>
+              </div>
+              <div>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Owner & Photographer</p>
+                <p class="text-sm font-bold text-white">Eri Irawan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Side -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-primary font-bold text-sm uppercase tracking-widest block">DI BALIK LENSA</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight leading-none">
+            MENGABADIKAN SEMANGAT <br>
+            <span class="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">OLAHRAGA ANDA</span>
+          </h2>
+          
+          <div class="h-1 w-20 bg-primary rounded-full"></div>
+          
+          <p class="text-gray-300 leading-relaxed text-base md:text-lg">
+            Halo! Saya <strong>Eri Irawan</strong>, fotografer profesional dan pendiri <strong>ershoot_sportgraphy</strong>. Dedikasi utama saya adalah menangkap esensi intensitas, kecepatan, kekuatan, dan ekspresi emosional murni di setiap bidang olahraga.
+          </p>
+          <p class="text-gray-400 leading-relaxed text-sm md:text-base">
+            Fotografi olahraga menuntut timing yang sempurna, kecepatan rana yang presisi, dan antisipasi matang terhadap apa yang akan terjadi selanjutnya. Dengan keahlian di bidang ini, saya siap mendokumentasikan pencapaian pribadi Anda di lintasan lari maraton, pertarungan kebugaran ekstrem di Hyrox, gairah dan rivalitas di sepak bola, hingga strategi penuh energi di lapangan padel.
+          </p>
+
+          <!-- Technical Specs & Equipment Tags (Adds professional vibes) -->
+          <div class="pt-4 border-t border-white/5">
+            <h3 class="text-xs font-bold uppercase text-gray-400 tracking-wider mb-3">Persenjataan Utama:</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 font-medium">Nikon Z6 ii Full-Frame Body</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 font-medium">70-200mm f/2.8 Nikor Lens</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 font-medium">24-70mm f/2.8 Nikor Lens</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 font-medium">35mm f/2.8 Nikor Lens</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 font-medium">High Speed Shutter Specialist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sports Categories Showcase -->
+  <section id="layanan" class="relative py-24 overflow-hidden">
+
+    <!-- Glow Background -->
+    <div class="absolute inset-0 -z-10">
+        <div class="absolute left-1/2 top-10 h-96 w-96 -translate-x-1/2 rounded-full bg-emerald-500/20 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+        <span
+            class="reveal inline-block mb-4 text-sm font-bold uppercase tracking-[0.3em] text-emerald-400"
+            style="transition-delay:0ms;">
+            KATEGORI OLAHRAGA
+        </span>
+
+        <h2
+            class="reveal text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight
+                   bg-gradient-to-r
+                   from-yellow-200
+                   via-yellow-400
+                   to-amber-500
+                   bg-clip-text
+                   text-transparent"
+            style="transition-delay:200ms;">
+
+            4 PILAR SPECIALTY KAMI
+
+        </h2>
+
+        <p
+            class="reveal mt-6 max-w-2xl mx-auto text-base leading-relaxed text-gray-400"
+            style="transition-delay:400ms;">
+
+            Setiap kategori olahraga memiliki karakteristik unik yang membutuhkan
+            gaya pengambilan gambar tersendiri.
+
+        </p>
+
+    </div>
+
+</section>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-12 text-left">
+        <!-- Category Card 1: Running -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/20 transition duration-300"></div>
+          <div class="bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center mb-6 border border-primary/20">
+            <i data-lucide="footprints" class="w-6 h-6 text-primary"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition duration-300">Running</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            Mengabadikan keuletan pelari di lintasan, jalan raya, maupun lari lintas alam. Fokus pada dinamika gerakan kaki, kecepatan, dan ekspresi tekad finis.
+          </p>
+          <div class="text-[11px] font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
+            <span>Marathon, Sprint, Trail Run</span>
+          </div>
+        </div>
+
+        <!-- Category Card 2: Hyrox -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full blur-xl group-hover:bg-accent/20 transition duration-300"></div>
+          <div class="bg-accent/10 w-12 h-12 rounded-xl flex items-center justify-center mb-6 border border-accent/20">
+            <i data-lucide="dumbbell" class="w-6 h-6 text-accent"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-accent transition duration-300">Hyrox (Hyrox)</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            Kompetisi kebugaran ekstrem. Fokus mendokumentasikan tenaga murni saat sled push, burpee broad jumps, wall balls, sandbag lunges, dan ekspresi kelelahan puncak.
+          </p>
+          <div class="text-[11px] font-bold text-accent uppercase tracking-widest flex items-center gap-1.5">
+            <span>Fitness, Crossfit, Functional</span>
+          </div>
+        </div>
+
+        <!-- Category Card 3: Football -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/20 transition duration-300"></div>
+          <div class="bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center mb-6 border border-primary/20">
+            <i data-lucide="trophy" class="w-6 h-6 text-primary"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition duration-300">Football</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            Drama di lapangan hijau. Mengabadikan perebutan bola yang ketat, sundulan spektakuler, tendangan voli keras, taktik pelatih, hingga histeria selebrasi gol.
+          </p>
+          <div class="text-[11px] font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
+            <span>Soccer, Match, Tournament</span>
+          </div>
+        </div>
+
+        <!-- Category Card 4: Padel -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full blur-xl group-hover:bg-accent/20 transition duration-300"></div>
+          <div class="bg-accent/10 w-12 h-12 rounded-xl flex items-center justify-center mb-6 border border-accent/20">
+            <i data-lucide="swords" class="w-6 h-6 text-accent"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-accent transition duration-300">Padel</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            Olahraga raket modern paling dinamis. Menangkap manuver cepat di lapangan kaca, smash melompat, pukulan spin dinding kaca, dan koordinasi tim yang responsif.
+          </p>
+          <div class="text-[11px] font-bold text-accent uppercase tracking-widest flex items-center gap-1.5">
+            <span>Padel Tennis, Smash, Doubles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Gallery Section -->
+  <section id="portfolio" class="py-24 bg-dark-gray/30 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="text-center space-y-4">
+        <span class="text-primary font-bold text-sm uppercase tracking-widest">PORTFOLIO GALERI</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight">KARYA TERBARU KAMI</h2>
+        <p class="max-w-2xl mx-auto text-gray-400 text-sm sm:text-base">
+          Klik gambar untuk melihat preview penuh, detail kamera, dan setelan teknis yang kami gunakan.
+        </p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-bold transition duration-300 bg-primary text-black" data-filter="all">Semua</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-bold transition duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700" data-filter="running">Running</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-bold transition duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700" data-filter="hyrox">Hyrox</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-bold transition duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700" data-filter="football">Football</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-bold transition duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700" data-filter="padel">Padel</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-6">
+        
+        <!-- Item 1: Running -->
+        <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card p-3 cursor-pointer" data-category="running">
+          <div class="zoom-container rounded-xl overflow-hidden aspect-[4/3] bg-gray-950" data-title="Golden Hour Sprint" data-category-label="Running">
+            <img src="images/ERS_6766.jpg" alt="Running Sunset Action" class="w-full h-full object-cover zoom-img">
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-primary font-bold uppercase tracking-wider">Running</p>
+              <h4 class="text-base font-bold text-white mt-1 group-hover:text-primary transition duration-300">Golden Hour Sprint</h4>
+            </div>
+            <div class="text-gray-500 bg-white/5 p-2 rounded-lg group-hover:text-white transition duration-300">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2: Hyrox -->
+        <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card p-3 cursor-pointer" data-category="hyrox">
+
+          <div
+              class="zoom-container rounded-xl overflow-hidden aspect-[4/3] bg-gray-950"
+              data-title="Industrial Sled Push"
+              data-category-label="Hyrox"
+              data-images="images/images/ERS_6627.jpg/ERS_4013.jpg,images/ERS_4014.jpg,images/ERS_4015.jpg">
+      
+              <img src="images/ERS_4012.jpg"
+                  alt="Hyrox Sled Push Action"
+                  class="w-full h-full object-cover zoom-img">
+      
+          </div>
+      
+          <div class="p-4 flex items-center justify-between">
+              <div>
+                  <p class="text-xs text-accent font-bold uppercase tracking-wider">
+                      Hyrox
+                  </p>
+      
+                  <h4 class="text-base font-bold text-white mt-1 group-hover:text-accent transition duration-300">
+                      Industrial Sled Push
+                  </h4>
+              </div>
+      
+              <div class="text-gray-500 bg-white/5 p-2 rounded-lg group-hover:text-white transition duration-300">
+                  <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </div>
+          </div>
+      
+      </div>
+
+        <!-- Item 3: Football -->
+        <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card p-3 cursor-pointer" data-category="football">
+          <div class="zoom-container rounded-xl overflow-hidden aspect-[4/3] bg-gray-950" data-title="Volley Under Stadium Lights" data-category-label="Football">
+            <img src="images/ERS_3286.jpg" alt="Football Volley Action" class="w-full h-full object-cover zoom-img">
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-primary font-bold uppercase tracking-wider">Football</p>
+              <h4 class="text-base font-bold text-white mt-1 group-hover:text-primary transition duration-300">Volley Kick Power</h4>
+            </div>
+            <div class="text-gray-500 bg-white/5 p-2 rounded-lg group-hover:text-white transition duration-300">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: Padel -->
+        <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card p-3 cursor-pointer" data-category="padel">
+          <div class="zoom-container rounded-xl overflow-hidden aspect-[4/3] bg-gray-950" data-title="Mid-air Glass Smash" data-category-label="Padel">
+            <img src="images/PIC_1578.jpg" alt="Padel Smash Action" class="w-full h-full object-cover zoom-img">
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-accent font-bold uppercase tracking-wider">Padel</p>
+              <h4 class="text-base font-bold text-white mt-1 group-hover:text-accent transition duration-300">Smash Attack</h4>
+            </div>
+            <div class="text-gray-500 bg-white/5 p-2 rounded-lg group-hover:text-white transition duration-300">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="py-24 relative overflow-hidden">
+    <!-- Glow backgrounds -->
+    <div class="absolute -bottom-24 left-1/3 w-80 h-80 bg-primary/5 rounded-full blur-3xl -z-10 animate-pulse"></div>
+    <div class="absolute top-12 right-12 w-80 h-80 bg-accent/5 rounded-full blur-3xl -z-10 animate-pulse" style="animation-delay: 1.5s;"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-8 md:p-12 border border-white/10 shadow-2xl relative">
+        
+        <div class="text-center space-y-4 mb-10">
+          <span class="text-primary font-bold text-xs md:text-sm uppercase tracking-widest">SISTEM BOOKING ONLINE</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold uppercase text-white tracking-tight leading-none">
+            BOOKING SESI FOTO OLAHRAGA
+          </h2>
+          <div class="h-1 w-16 bg-primary rounded-full mx-auto"></div>
+          <p class="text-xs md:text-sm text-gray-400 max-w-xl mx-auto">
+            Isi formulir jadwal di bawah ini. Saat Anda menekan tombol submit, rincian booking Anda akan dikemas secara otomatis dan langsung terkirim ke WhatsApp owner <strong>Eri Irawan</strong>.
+          </p>
+        </div>
+
+        <form id="booking-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Full Name -->
+            <div class="space-y-2">
+              <label for="booking-name" class="block text-xs md:text-sm font-bold uppercase tracking-wider text-gray-300">Nama Lengkap</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                  <i data-lucide="user" class="w-4 h-4"></i>
+                </span>
+                <input type="text" id="booking-name" required placeholder="Contoh: Budi Santoso" 
+                       class="w-full bg-dark/60 border border-white/10 rounded-xl py-3.5 pl-10 pr-4 text-white text-sm placeholder-gray-500 focus:outline-none border-glow transition duration-300">
+              </div>
+            </div>
+
+            <!-- Sport Category -->
+            <div class="space-y-2">
+              <label for="booking-category" class="block text-xs md:text-sm font-bold uppercase tracking-wider text-gray-300">Kategori Olahraga</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                  <i data-lucide="activity" class="w-4 h-4"></i>
+                </span>
+                <select id="booking-category" required 
+                        class="w-full bg-dark/60 border border-white/10 rounded-xl py-3.5 pl-10 pr-4 text-white text-sm focus:outline-none border-glow transition duration-300 appearance-none">
+                  <option value="" disabled selected class="bg-dark-gray text-gray-500">Pilih Kategori...</option>
+                  <option value="Running" class="bg-dark-gray text-white">Running (Lari)</option>
+                  <option value="Hyrox" class="bg-dark-gray text-white">Hyrox (Kebugaran)</option>
+                  <option value="Football" class="bg-dark-gray text-white">Football (Sepak Bola / Futsal)</option>
+                  <option value="Padel" class="bg-dark-gray text-white">Padel Tennis</option>
+                </select>
+                <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-500 pointer-events-none">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Date -->
+            <div class="space-y-2">
+              <label for="booking-date" class="block text-xs md:text-sm font-bold uppercase tracking-wider text-gray-300">Tanggal Sesi</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                  <i data-lucide="calendar" class="w-4 h-4"></i>
+                </span>
+                <input type="date" id="booking-date" required 
+                       class="w-full bg-dark/60 border border-white/10 rounded-xl py-3.5 pl-10 pr-4 text-white text-sm focus:outline-none border-glow transition duration-300">
+              </div>
+            </div>
+
+            <!-- Time -->
+            <div class="space-y-2">
+              <label for="booking-time" class="block text-xs md:text-sm font-bold uppercase tracking-wider text-gray-300">Waktu Sesi</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </span>
+                <input type="time" id="booking-time" required 
+                       class="w-full bg-dark/60 border border-white/10 rounded-xl py-3.5 pl-10 pr-4 text-white text-sm focus:outline-none border-glow transition duration-300">
+              </div>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="space-y-2">
+            <label for="booking-location" class="block text-xs md:text-sm font-bold uppercase tracking-wider text-gray-300">Lokasi / Venue Lapangan</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </span>
+              <input type="text" id="booking-location" required placeholder="Contoh: Epic Padel Club Kuningan / Stadion GBK" 
+                     class="w-full bg-dark/60 border border-white/10 rounded-xl py-3.5 pl-10 pr-4 text-white text-sm placeholder-gray-500 focus:outline-none border-glow transition duration-300">
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="space-y-2">
+            <label for="booking-notes" class="block text-xs md:text-sm font-bold uppercase tracking-wider text-gray-300">Catatan Khusus / Permintaan Khusus</label>
+            <textarea id="booking-notes" rows="4" placeholder="Tuliskan catatan tambahan Anda di sini (contoh:internal ,tropeo, atau sparingan, dll.)" 
+                      class="w-full bg-dark/60 border border-white/10 rounded-xl py-3.5 px-4 text-white text-sm placeholder-gray-500 focus:outline-none border-glow transition duration-300 resize-none"></textarea>
+          </div>
+
+          <!-- Contact WhatsApp Info Box -->
+          <div class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white/5 border border-white/5 text-xs text-gray-400">
+            <i data-lucide="info" class="w-5 h-5 text-primary flex-shrink-0"></i>
+            <span>
+              Nomor WhatsApp Tujuan: <strong class="text-white">0882-9699-5988</strong> (Eri Irawan). Anda akan dialihkan ke aplikasi WhatsApp Web/Mobile saat mengirimkan formulir.
+            </span>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full py-4 px-6 rounded-full bg-primary hover:bg-emerald-600 text-black font-bold tracking-wide transition-all duration-300 btn-glow flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/25">
+            <i data-lucide="message-square" class="w-5 h-5"></i>
+            Kirim Jadwal via WhatsApp
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-dark/95 backdrop-blur-md transition-opacity duration-300 lightbox-overlay">
+    <!-- Close Button -->
+    <button id="close-lightbox" class="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition focus:outline-none" aria-label="Close Preview">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    
+    <!-- Modal Content -->
+    <div class="max-w-4xl w-full flex flex-col gap-4 animate-scaleUp">
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl flex items-center justify-center aspect-[4/3] md:aspect-video">
+        <img id="lightbox-img" src="" alt="Sports Photo Preview" class="max-w-full max-h-full object-contain">
+      </div>
+      <div class="flex items-center justify-between px-2">
+        <div>
+          <span id="lightbox-category" class="px-2.5 py-1 rounded-md bg-primary/20 border border-primary/20 text-[10px] font-bold text-primary uppercase tracking-wider">Category</span>
+          <h3 id="lightbox-title" class="text-lg md:text-xl font-bold text-white mt-2">Golden Hour Sprint</h3>
+        </div>
+        <div class="text-[10px] text-gray-500 text-right uppercase tracking-wider font-semibold">
+          <p>Camera: Nikon Z6 ii </p>
+          <p>Lens: 70-200mm f/2.8 </p>
+          <p>Lens: 24-70mm f/2.8 </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-dark border-t border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <a href="#" class="font-heading text-lg font-black tracking-wider text-white uppercase">
+            ershoot<span class="text-primary">_sportgraphy</span>
+          </a>
+          <p class="text-xs text-gray-500 mt-1">
+            © 2026. Hak Cipta Dilindungi Undang-Undang. Owner: <strong>Eri Irawan</strong>.
+          </p>
+        </div>
+        
+        <!-- Social/Contact Links -->
+        <div class="flex items-center space-x-6">
+          <a href="https://wa.me/6288296995988" target="_blank" class="text-gray-400 hover:text-primary transition duration-300" aria-label="WhatsApp">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-primary transition duration-300" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-primary transition duration-300" aria-label="Email">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+  <!-- Initialize Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
